@@ -79,6 +79,30 @@ for (const route of prerenderRoutes) {
   console.log(`  ✓ prerendered ${route}`);
 }
 
+// Emit dist/404.html from the NotFound page so Vercel serves it with a real
+// 404 status for unmatched routes (instead of the SPA falling back to the
+// homepage index.html, which Google treats as a soft 404).
+{
+  const { html, helmet } = render("/__prerender_404__");
+  const headTags = helmet
+    ? [helmet.title.toString(), helmet.meta.toString(), helmet.link.toString(), helmet.script.toString()]
+        .filter(Boolean)
+        .join("\n    ")
+    : "";
+  let page = template
+    .replace("<!--app-html-->", html)
+    .replace("<!--app-head-->", headTags);
+  const helmetMeta = helmet?.meta.toString() ?? "";
+  const helmetLink = helmet?.link.toString() ?? "";
+  const stripIf = (cond, re) => { if (cond) page = page.replace(re, ""); };
+  stripIf(helmet?.title.toString().includes("<title"), /^[ \t]*<title>[^<]*<\/title>\s*\n?/im);
+  stripIf(/name="description"/.test(helmetMeta), /^[ \t]*<meta\s+name="description"[^>]*>\s*\n?/gim);
+  stripIf(/name="robots"/.test(helmetMeta), /^[ \t]*<meta\s+name="robots"[^>]*>\s*\n?/gim);
+  stripIf(/rel="canonical"/.test(helmetLink), /^[ \t]*<link\s+rel="canonical"[^>]*>\s*\n?/gim);
+  await fs.writeFile(path.join(distDir, "404.html"), page, "utf-8");
+  console.log("  ✓ prerendered /404.html (NotFound, noindex)");
+}
+
 // Clean up SSR bundle — not needed at runtime.
 await fs.rm(serverDir, { recursive: true, force: true });
 

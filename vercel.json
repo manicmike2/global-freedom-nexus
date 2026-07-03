@@ -1,5 +1,6 @@
 {
   "trailingSlash": false,
+  "cleanUrls": true,
   "redirects": [
     {
       "source": "/:path*",
@@ -7,14 +8,34 @@
       "destination": "https://www.globalfreedomcapital.com/:path*",
       "permanent": true
     },
+
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/consultation-request", "destination": "/contact", "permanent": true },
+
+    { "source": "/greece", "destination": "/golden-visa/greece", "permanent": true },
+    { "source": "/portugal", "destination": "/golden-visa/portugal", "permanent": true },
+    { "source": "/hungary", "destination": "/golden-visa/hungary", "permanent": true },
+    { "source": "/malta", "destination": "/golden-visa/malta", "permanent": true },
+    { "source": "/uae", "destination": "/golden-visa/uae", "permanent": true },
+    { "source": "/panama", "destination": "/golden-visa/panama", "permanent": true },
+
+    { "source": "/turkey", "destination": "/citizenship-by-investment/turkey", "permanent": true },
+    { "source": "/grenada", "destination": "/citizenship-by-investment/grenada", "permanent": true },
+    { "source": "/saint-kitts-nevis", "destination": "/citizenship-by-investment/saint-kitts-nevis", "permanent": true },
+    { "source": "/saint-lucia", "destination": "/citizenship-by-investment/saint-lucia", "permanent": true },
+
+    { "source": "/vanuatu", "destination": "/destinations", "permanent": true },
+    { "source": "/egypt", "destination": "/destinations", "permanent": true },
+
+    { "source": "/category/country-guides", "destination": "/destinations", "permanent": true },
+    { "source": "/category/immigration-news", "destination": "/insights", "permanent": true },
+    { "source": "/category/uncategorized", "destination": "/resources/blog", "permanent": true },
+
     { "source": "/golden-visas", "destination": "/golden-visa", "permanent": true },
     { "source": "/golden-visas/:path*", "destination": "/golden-visa/:path*", "permanent": true },
     { "source": "/antigua-barbuda", "destination": "/citizenship-by-investment/antigua-barbuda", "permanent": true },
     { "source": "/citizenship-by-investment/antigua-and-barbuda", "destination": "/citizenship-by-investment/antigua-barbuda", "permanent": true },
     { "source": "/citizenship-by-investment/st-kitts-and-nevis", "destination": "/citizenship-by-investment/saint-kitts-nevis", "permanent": true }
-  ],
-  "rewrites": [
-    { "source": "/((?!.*\\.).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
