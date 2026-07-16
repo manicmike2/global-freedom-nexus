@@ -147,7 +147,7 @@ const About = () => {
                 aria-label="Investment Migration Council — verified member"
               >
                 <img
-                  src={imcCertifiedMember.url}
+                  src={imcCertifiedMember}
                   alt="IMC Certified Member logo"
                   className="h-12 w-auto opacity-80 group-hover:opacity-100 transition-opacity"
                   loading="lazy"
