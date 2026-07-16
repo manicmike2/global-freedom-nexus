@@ -153,7 +153,7 @@ const About = () => {
                   loading="lazy"
                 />
                 <span className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground group-hover:text-foreground transition-colors">
-                  Verified Member
+                  IMC Professional Member
                 </span>
               </a>
             </motion.div>
