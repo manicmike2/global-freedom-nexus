@@ -139,6 +139,23 @@ const About = () => {
                   </span>
                 ))}
               </div>
+              <a
+                href="https://investmentmigration.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center gap-3 group w-fit"
+                aria-label="Investment Migration Council — verified member"
+              >
+                <img
+                  src={imcCertifiedMember.url}
+                  alt="IMC Certified Member logo"
+                  className="h-12 w-auto opacity-80 group-hover:opacity-100 transition-opacity"
+                  loading="lazy"
+                />
+                <span className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground group-hover:text-foreground transition-colors">
+                  Verified Member
+                </span>
+              </a>
             </motion.div>
           </div>
         </div>
