@@ -12,6 +12,7 @@ import YouTubeSlideshow from "@/components/YouTubeSlideshow";
 import ClientOnly from "@/components/ClientOnly";
 import boardroom from "@/assets/boardroom.jpg";
 import tatianaMuntean from "@/assets/tatiana-muntean.jpg";
+import imcCertifiedMember from "@/assets/imc-certified-member.png.asset.json";
 import { ChevronRight, Shield, Users, Globe, Award, CheckCircle } from "lucide-react";
 
 const values = [
