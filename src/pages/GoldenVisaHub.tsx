@@ -14,14 +14,14 @@ import destUae from "@/assets/dest-uae.jpg";
 import destPanama from "@/assets/dest-panama.jpg";
 
 const programs = [
-  { country: "Portugal", path: "/golden-visa/portugal", image: destPortugal, investment: "From €500,000", timeline: "6–12 months", visaFree: "188+ (with citizenship)", highlight: "EU citizenship pathway in 5 years. One of Europe's most popular programs." },
-  { country: "Greece", path: "/golden-visa/greece", image: destGreece, investment: "From €250,000", timeline: "3–6 months", visaFree: "186+ (with citizenship)", highlight: "Europe's most affordable Golden Visa. EU citizenship after 7 years." },
-  { country: "Latvia", path: "/golden-visa/latvia", image: destPortugal, investment: "From €60,000", timeline: "2–3 months", visaFree: "Schengen access", highlight: "Strategic gateway to the Baltic region and Northern Europe." },
-  { country: "Hungary", path: "/golden-visa/hungary", image: destPortugal, investment: "From €250,000", timeline: "3–4 months", visaFree: "Schengen access", highlight: "Guest Investor Program — Central European entry point." },
-  { country: "Bulgaria", path: "/golden-visa/bulgaria", image: destPortugal, investment: "From €512,000", timeline: "6–9 months", visaFree: "EU & Schengen access", highlight: "Competitive thresholds with emerging EU market potential." },
-  { country: "Malta", path: "/golden-visa/malta", image: destMalta, investment: "From €150,000", timeline: "4–6 months", visaFree: "Schengen access", highlight: "Malta Permanent Residence Programme (MPRP) — lifetime EU residency." },
-  { country: "UAE", path: "/golden-visa/uae", image: destUae, investment: "From ~$545,000", timeline: "2–4 months", visaFree: "Global hub", highlight: "10-year renewable Golden Visa in a tax-efficient Gulf hub." },
-  { country: "Panama", path: "/golden-visa/panama", image: destPanama, investment: "From $300,000", timeline: "30–60 days", visaFree: "Americas hub", highlight: "Qualified Investor Visa — fast permanent residency in a USD economy." },
+  { country: "Portugal", region: "Europe", path: "/golden-visa/portugal", image: destPortugal, investment: "From €500,000", timeline: "6–12 months", visaFree: "188+ (with citizenship)", highlight: "EU citizenship pathway in 5 years. One of Europe's most popular programs." },
+  { country: "Greece", region: "Europe", path: "/golden-visa/greece", image: destGreece, investment: "From €250,000", timeline: "3–6 months", visaFree: "186+ (with citizenship)", highlight: "Europe's most affordable Golden Visa. EU citizenship after 7 years." },
+  { country: "Latvia", region: "Europe", path: "/golden-visa/latvia", image: destPortugal, investment: "From €60,000", timeline: "2–3 months", visaFree: "Schengen access", highlight: "Strategic gateway to the Baltic region and Northern Europe." },
+  { country: "Hungary", region: "Europe", path: "/golden-visa/hungary", image: destPortugal, investment: "From €250,000", timeline: "3–4 months", visaFree: "Schengen access", highlight: "Guest Investor Program — Central European entry point." },
+  { country: "Bulgaria", region: "Europe", path: "/golden-visa/bulgaria", image: destPortugal, investment: "From €512,000", timeline: "6–9 months", visaFree: "EU & Schengen access", highlight: "Competitive thresholds with emerging EU market potential." },
+  { country: "Malta", region: "Europe", path: "/golden-visa/malta", image: destMalta, investment: "From €150,000", timeline: "4–6 months", visaFree: "Schengen access", highlight: "Malta Permanent Residence Programme (MPRP) — lifetime EU residency." },
+  { country: "UAE", region: "Middle East", path: "/golden-visa/uae", image: destUae, investment: "From ~$545,000", timeline: "2–4 months", visaFree: "Global hub", highlight: "10-year renewable Golden Visa in a tax-efficient Gulf hub." },
+  { country: "Panama", region: "Americas", path: "/golden-visa/panama", image: destPanama, investment: "From $300,000", timeline: "30–60 days", visaFree: "Americas hub", highlight: "Qualified Investor Visa — fast permanent residency in a USD economy." },
 ];
 
 const faqItems = [
@@ -64,11 +64,11 @@ const GoldenVisaHub = () => (
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
           <span className="text-xs tracking-[0.3em] uppercase text-primary mb-4 block">Golden Visa</span>
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-foreground leading-[1.1] mb-6">
-            European <span className="italic text-primary rounded-none">Golden Visa</span> Programs
+            Global <span className="italic text-primary rounded-none">Golden Visa</span> Programs
           </h1>
           <p className="text-muted-foreground text-base max-w-2xl leading-relaxed mb-4">
-            Secure strategic EU residency through government-approved Golden Visa programs. 
-            Access the Schengen Area with pathways to permanent residency and European citizenship.
+            Secure strategic residency through government-approved Golden Visa programs across Europe,
+            the Middle East, and the Americas — with pathways to permanent residency and citizenship.
           </p>
           <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed">
             Compare programs side by side or explore our{" "}
@@ -91,7 +91,7 @@ const GoldenVisaHub = () => (
                   <span className="px-3 py-1 text-[10px] tracking-[0.15em] uppercase bg-primary/20 text-primary backdrop-blur-sm border border-primary/20">Residency</span>
                 </div>
                 <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <span className="text-[10px] tracking-[0.2em] uppercase text-primary block mb-1">Europe</span>
+                  <span className="text-[10px] tracking-[0.2em] uppercase text-primary block mb-1">{prog.region}</span>
                   <h3 className="font-serif text-2xl text-foreground mb-1">{prog.country}</h3>
                   <p className="text-sm text-muted-foreground mb-1">{prog.investment} · {prog.timeline}</p>
                   <p className="text-xs text-primary/80">{prog.highlight}</p>
