@@ -64,11 +64,11 @@ const GoldenVisaHub = () => (
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
           <span className="text-xs tracking-[0.3em] uppercase text-primary mb-4 block">Golden Visa</span>
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-foreground leading-[1.1] mb-6">
-            European <span className="italic text-primary rounded-none">Golden Visa</span> Programs
+            Global <span className="italic text-primary rounded-none">Golden Visa</span> Programs
           </h1>
           <p className="text-muted-foreground text-base max-w-2xl leading-relaxed mb-4">
-            Secure strategic EU residency through government-approved Golden Visa programs. 
-            Access the Schengen Area with pathways to permanent residency and European citizenship.
+            Secure strategic residency through government-approved Golden Visa programs across Europe,
+            the Middle East, and the Americas — with pathways to permanent residency and citizenship.
           </p>
           <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed">
             Compare programs side by side or explore our{" "}
