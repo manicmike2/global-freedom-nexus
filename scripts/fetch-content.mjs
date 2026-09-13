@@ -64,6 +64,7 @@ async function main() {
     slug: p.slug, title: p.title ?? "", category: p.category ?? "", date: formatDate(p.publishedAt),
     readTime: p.readTime ?? "", excerpt: p.excerpt ?? "", featured: !!p.featured,
     cluster: p.cluster ?? "", content: p.content ?? "",
+    publishedAt: p.publishedAt ?? "", updatedAt: p._updatedAt ?? "",
   }));
   await fs.writeFile(path.join(outDir, "articles.json"), JSON.stringify(articles, null, 2) + "\n");
   console.log(`[fetch-content] wrote ${articles.length} articles`);

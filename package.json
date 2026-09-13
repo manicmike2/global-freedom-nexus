@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "fetch-content": "node scripts/fetch-content.mjs",
-    "build": "node scripts/fetch-content.mjs && vite build && vite build --ssr src/entry-server.tsx --outDir dist/server && node scripts/prerender.mjs",
+    "build": "node scripts/fetch-content.mjs && node scripts/generate-sitemap.mjs && vite build && vite build --ssr src/entry-server.tsx --outDir dist/server && node scripts/prerender.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
