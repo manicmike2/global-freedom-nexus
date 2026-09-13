@@ -19,9 +19,11 @@ function formatDate(iso) {
 }
 
 const POSTS_QUERY = /* groq */ `
-  *[_type == "post" && defined(slug.current)] | order(publishedAt desc){
+  *[_type == "post" && defined(slug.current)]
+    | order(coalesce(publishedAt, _createdAt) desc){
     "slug": slug.current, title, excerpt, "content": body,
-    "category": coalesce(category->title, ""), cluster, readTime, featured, publishedAt
+    "category": coalesce(category->title, ""), cluster, readTime, featured,
+    "publishedAt": coalesce(publishedAt, _createdAt), _updatedAt
   }
 `;
 
