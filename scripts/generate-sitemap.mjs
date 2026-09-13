@@ -18,7 +18,10 @@ const lastmodBySlug = new Map(
   articles.map((a) => [`/insights/${a.slug}`, (a.updatedAt || a.publishedAt || "").slice(0, 10)])
 );
 
-const routes = [...new Set([...staticRoutes, ...articleRoutes])];
+// Utility pages carry a noindex tag — keep them out of the sitemap.
+const EXCLUDE = new Set(["/unsubscribe"]);
+
+const routes = [...new Set([...staticRoutes, ...articleRoutes])].filter((r) => !EXCLUDE.has(r));
 
 function priorityFor(route) {
   if (route === "/") return "1.0";
