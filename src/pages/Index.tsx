@@ -33,7 +33,7 @@ const destinations = [
   { name: "Antigua & Barbuda", region: "Caribbean", investment: "From $230,000", ideal: "Families", advantage: "Family-friendly CBI", image: destAntigua },
   { name: "Dominica", region: "Caribbean", investment: "From $200,000", ideal: "Cost-conscious investors", advantage: "Most affordable CBI", image: destDominica },
   { name: "Saint Lucia", region: "Caribbean", investment: "From $240,000", ideal: "Flexible investors", advantage: "Multiple investment routes", image: destStlucia },
-  { name: "Portugal", region: "Europe", investment: "From €500,000", ideal: "Families & entrepreneurs", advantage: "EU residency & citizenship pathway", image: destPortugal },
+  { name: "Portugal", region: "Europe", investment: "From €250,000", ideal: "Families & entrepreneurs", advantage: "EU residency & citizenship pathway", image: destPortugal },
   { name: "Greece", region: "Europe", investment: "From €250,000", ideal: "Investors & retirees", advantage: "Golden Visa with EU access", image: destGreece },
   { name: "UAE", region: "Global", investment: "From $550,000", ideal: "Executives & families", advantage: "Tax-free residency", image: destUae },
 ];
