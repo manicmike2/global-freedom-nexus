@@ -1,3 +1,2 @@
 # Current tasks
-- [ ] Contact form database limits (length, format, insert-only access): owner approved adding the migration.
-- [ ] Newsletter Subscribe button on Insights: email each signup to contact@globalfreedomcapital.com.
+- [ ] Email delivery: Resend rejects the stored `RESEND_API_KEY` (401), so contact form notifications and Insights newsletter signups are not emailed. Waits on a new key from the owner; then send one test through each form.
