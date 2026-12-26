@@ -14,6 +14,14 @@ export interface Article {
   featured?: boolean;
   cluster: string;
   content: string;
+  /** Cover photo URL on the Sanity CDN, present only when one was added in Studio. */
+  image?: string;
+  imageAlt?: string;
+}
+
+/** Sized cover photo URL; pass a format when the consumer cannot negotiate one (link previews). */
+export function coverImageUrl(image: string, width: number, format?: "jpg"): string {
+  return `${image}?w=${width}&q=80&fit=max&${format ? `fm=${format}` : "auto=format"}`;
 }
 
 const OTHER = "More Insights";

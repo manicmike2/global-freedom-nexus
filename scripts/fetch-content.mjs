@@ -23,7 +23,8 @@ const POSTS_QUERY = /* groq */ `
     | order(coalesce(publishedAt, _createdAt) desc){
     "slug": slug.current, title, excerpt, "content": body,
     "category": coalesce(category->title, ""), cluster, readTime, featured,
-    "publishedAt": coalesce(publishedAt, _createdAt), _updatedAt
+    "publishedAt": coalesce(publishedAt, _createdAt), _updatedAt,
+    "image": coverImage.asset->url, "imageAlt": coverImage.alt
   }
 `;
 
@@ -65,6 +66,7 @@ async function main() {
     readTime: p.readTime ?? "", excerpt: p.excerpt ?? "", featured: !!p.featured,
     cluster: p.cluster ?? "", content: p.content ?? "",
     publishedAt: p.publishedAt ?? "", updatedAt: p._updatedAt ?? "",
+    ...(p.image ? { image: p.image, imageAlt: p.imageAlt ?? "" } : {}),
   }));
   await fs.writeFile(path.join(outDir, "articles.json"), JSON.stringify(articles, null, 2) + "\n");
   console.log(`[fetch-content] wrote ${articles.length} articles`);

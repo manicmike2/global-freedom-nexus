@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import CTAButton from "@/components/CTAButton";
 import PageSEO from "@/components/PageSEO";
 import InternalLink from "@/components/InternalLink";
+import ArticleCover from "@/components/ArticleCover";
 import { topicClusters, articles } from "@/lib/articles";
 
 const featuredArticles = articles.filter((a) => a.featured);
@@ -42,6 +43,7 @@ const Insights = () => {
             {featuredArticles.slice(0, 2).map((article, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}>
                 <Link to={`/insights/${article.slug}`} className="group block p-8 lg:p-10 bg-card border border-border hover:border-primary/30 transition-all duration-500 h-full flex flex-col">
+                  <ArticleCover article={article} width={900} className="mb-6" />
                   <div className="flex items-center gap-3 mb-4">
                     <span className="text-[10px] tracking-[0.2em] uppercase text-primary">{article.category}</span>
                     <span className="text-[10px] text-muted-foreground">·</span>
@@ -69,6 +71,7 @@ const Insights = () => {
               {cluster.articles.map((article, i) => (
                 <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.05 }}>
                   <Link to={`/insights/${article.slug}`} className="group block p-6 bg-card border border-border hover:border-primary/30 transition-all duration-500 h-full flex flex-col">
+                    <ArticleCover article={article} width={640} className="mb-4" />
                     <div className="flex items-center gap-2 mb-3">
                       <span className="text-[10px] tracking-[0.2em] uppercase text-primary">{article.category}</span>
                       <span className="text-[10px] text-muted-foreground">· {article.readTime}</span>

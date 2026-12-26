@@ -4,7 +4,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CTAButton from "@/components/CTAButton";
 import PageSEO from "@/components/PageSEO";
-import { getArticleBySlug, articles } from "@/lib/articles";
+import ArticleCover from "@/components/ArticleCover";
+import { getArticleBySlug, articles, coverImageUrl } from "@/lib/articles";
 import { ArrowLeft } from "lucide-react";
 
 const Article = () => {
@@ -77,6 +78,7 @@ const Article = () => {
         title={`${article.title} | GFC`}
         description={article.excerpt}
         canonical={`https://www.globalfreedomcapital.com/insights/${article.slug}`}
+        image={article.image ? coverImageUrl(article.image, 1200, "jpg") : undefined}
       />
       <Header />
 
@@ -102,6 +104,8 @@ const Article = () => {
             <p className="text-muted-foreground text-base leading-relaxed mb-12 pb-8 border-b border-border">
               {article.excerpt}
             </p>
+
+            <ArticleCover article={article} width={1200} priority className="mb-12 border border-border" />
           </motion.div>
 
           <motion.div
