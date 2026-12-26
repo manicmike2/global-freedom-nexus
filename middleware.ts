@@ -25,7 +25,7 @@ const LEGACY_MAP: Record<string, string> = {
   "/grenada": "/citizenship-by-investment/grenada",
   "/saint-kitts-nevis": "/citizenship-by-investment/saint-kitts-nevis",
   "/saint-lucia": "/citizenship-by-investment/saint-lucia",
-  "/vanuatu": "/destinations",
+  "/vanuatu": "/citizenship-by-investment/vanuatu",
   "/egypt": "/destinations",
   "/category/country-guides": "/destinations",
   "/category/immigration-news": "/insights",

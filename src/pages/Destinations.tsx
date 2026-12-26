@@ -22,8 +22,10 @@ import destAntigua from "@/assets/dest-antigua.jpg";
 import destDominica from "@/assets/dest-dominica.jpg";
 import destStlucia from "@/assets/dest-stlucia.jpg";
 import destCaribbean from "@/assets/dest-caribbean.jpg";
+import { getDestination } from "@/lib/destination-content";
 
 const allDestinations = [
+  { name: "Vanuatu", region: "Pacific", investment: "From $135,000", type: "Citizenship", advantage: "Two routes with no relocation requirement", image: getDestination("vanuatu").image, timeline: "About 60 days", visaFree: "Asia-Pacific access", description: "Pacific citizenship with family inclusion through donation or contribution plus fund investment. Visas are required for the EU Schengen Area, UK, and U.S." },
   { name: "Grenada", region: "Caribbean", investment: "From $235,000", type: "Citizenship", advantage: "E-2 Treaty access to the U.S.", image: destGrenada, timeline: "4-6 months", visaFree: "145+", description: "The only Caribbean CBI program with E-2 Treaty investor visa access to the United States, making it uniquely valuable for investors seeking both a second passport and a pathway to live and work in America." },
   { name: "Saint Kitts & Nevis", region: "Caribbean", investment: "From $250,000", type: "Citizenship", advantage: "Oldest CBI program worldwide", image: destStkitts, timeline: "3-6 months", visaFree: "157+", description: "The world's first and most established citizenship by investment program, operating since 1984. Trusted by families worldwide for its proven track record and robust due diligence standards." },
   { name: "Antigua & Barbuda", region: "Caribbean", investment: "From $230,000", type: "Citizenship", advantage: "Family-friendly pricing structure", image: destAntigua, timeline: "3-6 months", visaFree: "151+", description: "A family-oriented CBI program with competitive rates for larger families and a minimal 5-day physical presence requirement over 5 years." },
@@ -39,7 +41,7 @@ const allDestinations = [
   { name: "Panama", region: "Global", investment: "From $300,000", type: "Residency", advantage: "Friendly Nations Visa program", image: destPanama, timeline: "3-6 months", visaFree: "N/A (residency)", description: "Panama's Friendly Nations Visa offers a fast path to permanent residency in a dollarized economy with territorial taxation and a thriving international business environment." },
 ];
 
-const regions = ["All", "Caribbean", "Europe", "Global"];
+const regions = ["All", "Caribbean", "Europe", "Pacific", "Global"];
 
 const faqItems = [
   { question: "Which destination is best for my family?", answer: "The ideal destination depends on your specific objectives: whether you prioritize speed (Caribbean Citizenship by Investment), EU access (Portugal, Greece, Malta MPRP residency), tax optimization (UAE, Panama), or U.S. market access (Grenada, Turkey via E-2 treaty). Our advisors conduct a thorough assessment of your goals before recommending any jurisdiction." },
@@ -154,6 +156,7 @@ const Destinations = () => {
             {[
               { region: "Caribbean", desc: "The Caribbean offers the world's most efficient citizenship by investment programs. With processing times of 3-6 months, no residency requirements, and investment thresholds starting at USD 200,000, Caribbean CBI programs are ideal for families seeking immediate global mobility. Grenada stands out for its E-2 Treaty access to the U.S.", link: "/citizenship-by-investment" },
               { region: "Europe", desc: "European Golden Visa and residency programs provide access to the world's most established economies and the Schengen Area. From Greece's affordable Golden Visa at €250,000 to Malta's lifetime Permanent Residence Programme (MPRP), European programs suit families planning long-term relocation or generational positioning within the EU.", link: "/golden-visa" },
+              { region: "Pacific", desc: "Vanuatu offers Citizenship by Investment from USD 135,000, with a typical timeline of about 60 days, family inclusion, and no relocation requirement. Choose a donation or contribution plus fund investment route. Visas are required for the EU Schengen Area, UK, and U.S.", link: "/citizenship-by-investment/vanuatu" },
               { region: "Global", desc: "Beyond the Caribbean and Europe, select jurisdictions offer compelling residency and citizenship options. Turkey's fast-track citizenship, the UAE's tax-free Golden Visa, and Panama's territorial tax system each serve distinct strategic objectives for globally-minded families.", link: "/contact" },
             ].map((item, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>

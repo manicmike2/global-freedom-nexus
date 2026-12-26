@@ -1,0 +1,101 @@
+{
+  "country": "Vanuatu",
+  "type": "cbi",
+  "tagline": "Citizenship by Investment Program",
+  "label": "Pacific Citizenship",
+  "heroDescription": "A second citizenship in about 60 days, with no requirement to relocate. Vanuatu offers two government-approved routes, straightforward family pricing, and a Pacific base for your long-term plans.",
+  "heroSubDescription": "Explore all Citizenship by Investment programs:",
+  "image": "/__l5e/assets-v1/85c54e4a-a196-4754-9756-57a4bf740ad9/vanuatu-coast.jpg",
+  "imageAlt": "Vanuatu citizenship by investment destination",
+  "seoTitle": "Vanuatu Citizenship by Investment | Second Passport | GFC",
+  "seoDescription": "Vanuatu citizenship by investment from $135,000, with a typical timeline of about 60 days and family inclusion. Book a confidential consultation with GFC.",
+  "canonicalPath": "/citizenship-by-investment/vanuatu",
+  "highlights": [
+    {
+      "icon": "Clock",
+      "title": "About 60 Days",
+      "desc": "Applications typically take about 60 days from document collection to passport, compared with several months for most Caribbean programs."
+    },
+    {
+      "icon": "Users",
+      "title": "Family Inclusion",
+      "desc": "Include your spouse, children under 25, and parents aged 50 or over in your application."
+    },
+    {
+      "icon": "Shield",
+      "title": "No Relocation Required",
+      "desc": "You do not need to live in Vanuatu before or after receiving citizenship, and Vanuatu permits dual citizenship."
+    },
+    {
+      "icon": "Globe",
+      "title": "Asia-Pacific Access",
+      "desc": "Travel to destinations including Singapore, Hong Kong, Malaysia, and Fiji without arranging a visa in advance. Visas are required for the EU Schengen Area, the UK, and the U.S."
+    }
+  ],
+  "investmentOptions": [
+    {
+      "title": "Development Support Program (Donation)",
+      "amount": "From $135,000",
+      "desc": "A non-refundable contribution to Vanuatu's national development. This route has the lower upfront cost for a single applicant or a couple. The price includes the government due diligence fee."
+    },
+    {
+      "title": "Capital Investment Immigration Plan (Contribution + Fund Investment)",
+      "amount": "From $165,000",
+      "desc": "One price for a single applicant or a family of up to four. It includes the government due diligence fee and a $50,000 investment in the Vanuatu Impact Fund, redeemable after four years at net asset value. Returns are not guaranteed, and you may receive less than you invested."
+    }
+  ],
+  "investmentNote": "Processing, passport biometrics, and government document fees are additional.",
+  "timeline": [
+    {
+      "step": "01",
+      "title": "Initial Consultation",
+      "desc": "Confidential assessment of your eligibility, family structure, and travel goals, with a complimentary pre-screening before you commit."
+    },
+    {
+      "step": "02",
+      "title": "Documentation & Due Diligence",
+      "desc": "We prepare your documents, and the Vanuatu authorities carry out their background checks. Allow 3 to 4 weeks."
+    },
+    {
+      "step": "03",
+      "title": "Application Submission",
+      "desc": "Your full application is submitted to the Vanuatu Citizenship Commission for review. Allow 2 to 3 weeks."
+    },
+    {
+      "step": "04",
+      "title": "Approval & Citizenship",
+      "desc": "Upon approval, you make the final payment, take the oath of allegiance, and receive your certificate of citizenship and passport. Allow 1 to 2 weeks."
+    }
+  ],
+  "eligibility": [
+    "Main applicant must be at least 18 years of age",
+    "Clean criminal record, with police clearance for family members over 12",
+    "Documented legal source of investment funds",
+    "Good health, confirmed by a medical certificate",
+    "In-person biometric enrollment for the passport",
+    "No residency requirement before or after citizenship"
+  ],
+  "faqHeading": "Vanuatu Citizenship by Investment \u2014 Common Questions",
+  "faqItems": [
+    {
+      "question": "What is the Vanuatu Citizenship by Investment program?",
+      "answer": "Vanuatu grants citizenship to qualified individuals and their families in return for an approved economic contribution. There are two routes: the Development Support Program (DSP), which is a donation, and the Capital Investment Immigration Plan (CIIP), which combines a contribution with a redeemable fund investment."
+    },
+    {
+      "question": "How much does Vanuatu Citizenship by Investment cost?",
+      "answer": "The DSP starts at $135,000 for a single applicant, $155,000 for a couple, and $185,000 for a couple with two children under 18. The CIIP is $165,000 for a single applicant or a family of up to four. Our $5,000 processing fee and biometric enrollment at $1,000 per person are additional. That brings the total for a single applicant to $141,000 under the DSP or $171,000 under the CIIP, before government document and courier charges."
+    },
+    {
+      "question": "Can I travel to Europe, the UK, or the U.S. with a Vanuatu passport?",
+      "answer": "Yes, but you will need a visa. Vanuatu citizens no longer have visa-free access to the EU Schengen Area or the UK. The U.S. also requires a visa, and visitor visa applicants may be asked to post a refundable bond. If visa-free travel to Europe is your priority, we can compare Vanuatu with our Caribbean programs."
+    },
+    {
+      "question": "How long does Vanuatu Citizenship by Investment take?",
+      "answer": "The process typically takes about 60 days from document collection to passport issuance. Timing depends on your documents and on government review. Approval is decided by the Vanuatu authorities and cannot be guaranteed."
+    }
+  ],
+  "ctaHeading": "Ready to Explore Vanuatu?",
+  "ctaDescription": "Our advisors will help you decide whether Vanuatu fits your goals, choose the right route, and guide you through every step. Book a confidential consultation.",
+  "hubPath": "/citizenship-by-investment",
+  "hubLabel": "All Citizenship by Investment programs"
+}

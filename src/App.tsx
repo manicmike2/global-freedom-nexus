@@ -25,6 +25,7 @@ import Dominica from "./pages/destinations/Dominica.tsx";
 import SaintLucia from "./pages/destinations/SaintLucia.tsx";
 import SaoTomePrincipe from "./pages/destinations/SaoTomePrincipe.tsx";
 import SierraLeone from "./pages/destinations/SierraLeone.tsx";
+import Vanuatu from "./pages/destinations/Vanuatu.tsx";
 // Golden Visa destination pages
 import Portugal from "./pages/destinations/Portugal.tsx";
 import Greece from "./pages/destinations/Greece.tsx";
@@ -74,6 +75,8 @@ const App = () => (
         <Route path="/citizenship-by-investment/saint-lucia" element={<SaintLucia />} />
         <Route path="/citizenship-by-investment/sao-tome-and-principe" element={<SaoTomePrincipe />} />
         <Route path="/citizenship-by-investment/sierra-leone" element={<SierraLeone />} />
+        <Route path="/citizenship-by-investment/vanuatu" element={<Vanuatu />} />
+        <Route path="/vanuatu" element={<Navigate to="/citizenship-by-investment/vanuatu" replace />} />
         {/* Old/alternate URL redirects */}
         <Route path="/antigua-barbuda" element={<Navigate to="/citizenship-by-investment/antigua-barbuda" replace />} />
         <Route path="/citizenship-by-investment/antigua-and-barbuda" element={<Navigate to="/citizenship-by-investment/antigua-barbuda" replace />} />

@@ -25,6 +25,7 @@ export interface DestinationPageData {
   canonicalPath: string;
   highlights: { icon: string; title: string; desc: string }[];
   investmentOptions: { title: string; amount: string; desc: string }[];
+  investmentNote?: string;
   timeline: { step: string; title: string; desc: string }[];
   eligibility: string[];
   faqItems: { question: string; answer: string }[];
@@ -135,6 +136,7 @@ const DestinationPageTemplate = ({ data }: { data: DestinationPageData }) => {
                 <p className="text-sm text-muted-foreground leading-relaxed">{option.desc}</p>
               </motion.div>
             ))}
+            {data.investmentNote && <p className="mt-6 text-sm text-muted-foreground leading-relaxed">{data.investmentNote}</p>}
           </div>
         </div>
       </section>

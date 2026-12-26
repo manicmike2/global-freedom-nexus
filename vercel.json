@@ -24,7 +24,7 @@
     { "source": "/saint-kitts-nevis", "destination": "/citizenship-by-investment/saint-kitts-nevis", "permanent": true },
     { "source": "/saint-lucia", "destination": "/citizenship-by-investment/saint-lucia", "permanent": true },
 
-    { "source": "/vanuatu", "destination": "/destinations", "permanent": true },
+    { "source": "/vanuatu", "destination": "/citizenship-by-investment/vanuatu", "permanent": true },
     { "source": "/egypt", "destination": "/destinations", "permanent": true },
 
     { "source": "/category/country-guides", "destination": "/destinations", "permanent": true },

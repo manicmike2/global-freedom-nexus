@@ -16,6 +16,7 @@ export const destinationRoutes: Record<string, DestinationRoute> = {
   "Saint Lucia":        { page: "/citizenship-by-investment/saint-lucia" },
   "São Tomé & Príncipe":{ page: "/citizenship-by-investment/sao-tome-and-principe" },
   "Sierra Leone":       { page: "/citizenship-by-investment/sierra-leone" },
+  "Vanuatu":            { page: "/citizenship-by-investment/vanuatu" },
 
   // Europe → individual Golden Visa pages
   "Portugal":           { page: "/golden-visa/portugal" },

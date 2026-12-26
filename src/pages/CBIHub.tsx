@@ -15,6 +15,7 @@ import destDominica from "@/assets/dest-dominica.jpg";
 import destStlucia from "@/assets/dest-stlucia.jpg";
 import destCaribbean from "@/assets/dest-caribbean.jpg";
 import destTurkey from "@/assets/dest-turkey.jpg";
+import { getDestination } from "@/lib/destination-content";
 
 const programs = [
   { country: "Grenada", path: "/citizenship-by-investment/grenada", image: destGrenada, investment: "From $235,000", timeline: "4–6 months", visaFree: "145+", highlight: "Only Caribbean CBI with E-2 Treaty access to the U.S." },
@@ -25,7 +26,12 @@ const programs = [
   { country: "São Tomé & Príncipe", path: "/citizenship-by-investment/sao-tome-and-principe", image: destCaribbean, investment: "From $90,000", timeline: "2–3 months", visaFree: "ECOWAS+", highlight: "One of the most affordable CBI programs globally. Licensed agent access." },
   { country: "Sierra Leone", path: "/citizenship-by-investment/sierra-leone", image: destCaribbean, investment: "From $140,000", timeline: "2–4 months", visaFree: "Emerging", highlight: "'Go For Gold' program with cost optimization for families." },
   { country: "Turkey", path: "/citizenship-by-investment/turkey", image: destTurkey, investment: "From $400,000", timeline: "3–6 months", visaFree: "110+", highlight: "Fast-track citizenship with U.S. E-2 treaty access." },
+  { country: "Vanuatu", path: "/citizenship-by-investment/vanuatu", image: getDestination("vanuatu").image, investment: "From $135,000", timeline: "About 60 days", visaFree: "Asia-Pacific", highlight: "Two investment routes, family inclusion, and no relocation requirement." },
 ];
+
+const programRegions: Record<string, string> = {
+  "São Tomé & Príncipe": "Africa", "Sierra Leone": "Africa", Turkey: "Europe & Asia", Vanuatu: "Pacific",
+};
 
 const faqItems = [
   { question: "Is citizenship by investment legal?", answer: "Yes. Citizenship by investment programs are fully legal, government-sanctioned pathways established by sovereign nations. Each program operates under specific legislation and is subject to international oversight." },
@@ -48,7 +54,7 @@ const CBIHub = () => (
             "@type": "Service",
             name: "Citizenship by Investment Advisory",
             provider: { "@type": "Organization", name: "Global Freedom Capital" },
-            description: "Expert advisory for citizenship by investment programs across the Caribbean.",
+            description: "Expert advisory for citizenship by investment programs across the Caribbean, Africa, Europe, Asia, and the Pacific.",
             areaServed: "Worldwide",
           },
           {
@@ -68,10 +74,10 @@ const CBIHub = () => (
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
           <span className="text-xs tracking-[0.3em] uppercase text-primary mb-4 block">Citizenship by Investment</span>
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-foreground leading-[1.1] mb-6">
-            Caribbean <span className="italic text-primary rounded-none">Citizenship by Investment</span> Programs
+            Global <span className="italic text-primary rounded-none">Citizenship by Investment</span> Programs
           </h1>
           <p className="text-muted-foreground text-base max-w-2xl leading-relaxed mb-4">
-            Acquire second citizenship through government-approved investment programs across the Caribbean.
+            Acquire second citizenship through government-approved investment programs across the Caribbean and beyond, including Vanuatu in the Pacific.
             These are legal, time-tested pathways to global freedom for high-net-worth families.
           </p>
           <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed">
@@ -95,7 +101,7 @@ const CBIHub = () => (
                   <span className="px-3 py-1 text-[10px] tracking-[0.15em] uppercase bg-primary/20 text-primary backdrop-blur-sm border border-primary/20">Citizenship</span>
                 </div>
                 <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <span className="text-[10px] tracking-[0.2em] uppercase text-primary block mb-1">Caribbean</span>
+                  <span className="text-[10px] tracking-[0.2em] uppercase text-primary block mb-1">{programRegions[prog.country] ?? "Caribbean"}</span>
                   <h3 className="font-serif text-2xl text-foreground mb-1">{prog.country}</h3>
                   <p className="text-sm text-muted-foreground mb-1">{prog.investment} · {prog.timeline}</p>
                   <p className="text-xs text-primary/80">{prog.highlight}</p>
@@ -112,7 +118,7 @@ const CBIHub = () => (
     <section className="py-24 lg:py-32 bg-card/30 border-t border-border text-center">
       <div className="container mx-auto px-6 max-w-2xl">
         <h2 className="font-serif text-3xl lg:text-4xl text-foreground mb-6">Not Sure Which Program?</h2>
-        <p className="text-muted-foreground mb-10">Our advisors will help you identify the perfect Caribbean CBI program based on your family's unique objectives.</p>
+        <p className="text-muted-foreground mb-10">Our advisors will help you identify the right Citizenship by Investment program based on your family's unique objectives.</p>
         <CTAButton to="/contact" variant="primary">Book a Strategy Call</CTAButton>
       </div>
     </section>

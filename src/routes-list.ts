@@ -23,6 +23,7 @@ export const prerenderRoutes: string[] = [
   "/citizenship-by-investment/sao-tome-and-principe",
   "/citizenship-by-investment/sierra-leone",
   "/citizenship-by-investment/turkey",
+  "/citizenship-by-investment/vanuatu",
   // Golden Visa destinations
   "/golden-visa/portugal",
   "/golden-visa/greece",
