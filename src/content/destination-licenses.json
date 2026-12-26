@@ -1,0 +1,34 @@
+{
+  "sao-tome-and-principe": {
+    "label": "Credentials",
+    "heading": "Our Licenses",
+    "description": "Global Freedom Capital is a licensed marketing agent for the São Tomé & Príncipe Citizenship by Investment Program.",
+    "items": [
+      {
+        "title": "Marketing Agent License — Global Freedom Capital Corp.",
+        "file": "/licenses/sao-tome-cbi-agent-license.pdf",
+        "image": "/licenses/images/sao-tome-license-1.jpg"
+      }
+    ],
+    "verification": {
+      "label": "cip.gov.st/marketing-agents",
+      "url": "https://cip.gov.st/marketing-agents#list-of-marketing-agents"
+    }
+  },
+  "sierra-leone": {
+    "label": "Credentials",
+    "heading": "Our Licenses",
+    "description": "Global Freedom Capital is an official partner for the Sierra Leone 'Go For Gold' Citizenship Program.",
+    "items": [
+      {
+        "title": "Official Partner Certificate — Global Freedom Capital",
+        "file": "/licenses/sierra-leone-official-partner-certificate.pdf",
+        "image": "/licenses/images/sierra-leone-license-1.jpg"
+      }
+    ],
+    "verification": {
+      "label": "goforgold.center/official-partners",
+      "url": "https://goforgold.center/official-partners/"
+    }
+  }
+}
