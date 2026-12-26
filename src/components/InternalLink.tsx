@@ -14,7 +14,7 @@ const InternalLink = ({ to, children, className = "" }: InternalLinkProps) => {
       className={`inline-flex items-center gap-1.5 text-primary hover:text-primary/80 text-sm underline underline-offset-4 decoration-primary/30 hover:decoration-primary transition-all duration-300 ${className}`}
     >
       {children}
-      <ArrowRight size={12} />
+      <ArrowRight aria-hidden className="shrink-0" size={12} />
     </Link>
   );
 };

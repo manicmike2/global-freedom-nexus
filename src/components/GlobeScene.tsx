@@ -1,5 +1,6 @@
 import { useRef, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
+import { useReducedMotion } from "framer-motion";
 import { Float, MeshDistortMaterial } from "@react-three/drei";
 import * as THREE from "three";
 
@@ -131,9 +132,11 @@ function FloatingGem({ position }: { position: [number, number, number] }) {
 }
 
 const GlobeScene = () => {
+  const reduceMotion = useReducedMotion();
   return (
     <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 1 }}>
       <Canvas
+        frameloop={reduceMotion ? "demand" : "always"}
         camera={{ position: [0, 0, 6], fov: 50 }}
         dpr={[1, 1.5]}
         gl={{ alpha: true, antialias: true }}

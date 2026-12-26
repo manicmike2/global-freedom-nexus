@@ -79,6 +79,20 @@
     font-family: 'Playfair Display', serif;
   }
 
+  /* Long words (translations, large text) wrap instead of pushing the page sideways */
+  h1, h2, h3, h4, h5, h6, p, li, td {
+    overflow-wrap: anywhere;
+  }
+
+  /* One visible focus style for everyone navigating by keyboard */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+  footer :focus-visible {
+    outline-color: hsl(var(--gold-light));
+  }
+
   /* Respect reduced-motion preferences */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -130,6 +144,12 @@
   .gradient-dark {
     background: linear-gradient(180deg, hsl(var(--charcoal-deep)), hsl(var(--charcoal)));
   }
+}
+
+/* Set by Google Translate for Arabic, Hebrew, Persian and Urdu.
+   Outside @layer: Tailwind drops layered classes that no component mentions. */
+html.translated-rtl body {
+  direction: rtl;
 }
 
 /* Custom scrollbar */

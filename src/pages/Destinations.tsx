@@ -71,6 +71,7 @@ const Destinations = () => {
         }}
       />
       <Header />
+      <main id="main-content" tabIndex={-1} className="outline-none">
 
       <section className="pt-32 pb-12 lg:pt-40 lg:pb-16">
         <div className="container mx-auto px-6 lg:px-12">
@@ -96,10 +97,12 @@ const Destinations = () => {
       {/* Filter */}
       <section className="pb-8">
         <div className="container mx-auto px-6 lg:px-12">
-          <div className="flex gap-4 flex-wrap">
+          <div className="flex gap-4 flex-wrap" role="group" aria-label="Filter destinations by region">
             {regions.map((r) => (
               <button
                 key={r}
+                type="button"
+                aria-pressed={activeRegion === r}
                 onClick={() => setActiveRegion(r)}
                 className={`px-5 py-2 text-xs tracking-[0.15em] uppercase border transition-all duration-300 ${
                   activeRegion === r
@@ -184,6 +187,7 @@ const Destinations = () => {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

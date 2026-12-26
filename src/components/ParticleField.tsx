@@ -1,5 +1,6 @@
 import { useRef, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
+import { useReducedMotion } from "framer-motion";
 import * as THREE from "three";
 
 function FloatingParticles({ count = 80 }) {
@@ -46,9 +47,11 @@ function FloatingParticles({ count = 80 }) {
 }
 
 const ParticleField = () => {
+  const reduceMotion = useReducedMotion();
   return (
     <div className="absolute inset-0 pointer-events-none opacity-60" style={{ zIndex: 0 }}>
       <Canvas
+        frameloop={reduceMotion ? "demand" : "always"}
         camera={{ position: [0, 0, 5], fov: 60 }}
         dpr={[1, 1]}
         gl={{ alpha: true }}

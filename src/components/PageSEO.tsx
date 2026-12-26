@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { toJsonLd } from "@/lib/json-ld";
 
 interface PageSEOProps {
   title: string;
@@ -45,7 +46,7 @@ const PageSEO = ({
       <meta name="twitter:image" content={image} />
       {canonical && <link rel="canonical" href={canonical} />}
       {jsonLd && (
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+        <script type="application/ld+json">{toJsonLd(jsonLd)}</script>
       )}
     </Helmet>
   );

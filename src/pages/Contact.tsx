@@ -23,6 +23,8 @@ const Contact = () => {
   const [formData, setFormData] = useState({
     name: "", email: "", phone: "", type: "individual", interest: "", budget: "", message: "",
   });
+  // Invisible to people; automated spam tools tend to fill every field.
+  const [website, setWebsite] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const [submitMessage, setSubmitMessage] = useState("");
@@ -33,14 +35,27 @@ const Contact = () => {
     setSubmitStatus("idle");
     setSubmitMessage("");
     
-    const { error } = await supabase.from("contact_us_submissions").insert({
-      full_name: formData.name,
-      email: formData.email,
-      phone: formData.phone || null,
-      i_am: formData.type,
-      primary_interest: formData.interest || null,
-      help_message: formData.message,
-    });
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const phone = formData.phone.trim();
+    const message = formData.message.trim();
+    if (!name || !message) {
+      setSubmitStatus("error");
+      setSubmitMessage("Please enter your name and a message.");
+      setIsSubmitting(false);
+      return;
+    }
+
+    const { error } = website
+      ? { error: null }
+      : await supabase.from("contact_us_submissions").insert({
+          full_name: name,
+          email,
+          phone: phone || null,
+          i_am: formData.type,
+          primary_interest: formData.interest || null,
+          help_message: message,
+        });
 
     if (error) {
       console.error("Supabase insert error:", error);
@@ -52,7 +67,6 @@ const Contact = () => {
         variant: "destructive",
       });
     } else {
-      console.log("Submission saved successfully");
       setSubmitStatus("success");
       setSubmitMessage("Thank you for your inquiry. A member of our advisory team will be in touch within 24 hours.");
       toast({
@@ -63,12 +77,13 @@ const Contact = () => {
       // Send notification email via Resend
       supabase.functions.invoke("send-contact-email", {
         body: {
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone || undefined,
+          name,
+          email,
+          phone: phone || undefined,
           type: formData.type,
           interest: formData.interest || undefined,
-          message: formData.message,
+          message,
+          website,
         },
       }).catch((err) => console.error("Email notification error:", err));
 
@@ -85,6 +100,7 @@ const Contact = () => {
         canonical="https://www.globalfreedomcapital.com/contact"
       />
       <Header />
+      <main id="main-content" tabIndex={-1} className="outline-none">
 
       <section className="pt-32 pb-24 lg:pt-40 lg:pb-32">
         <div className="container mx-auto px-6 lg:px-12">
@@ -154,12 +170,12 @@ const Contact = () => {
 
             {/* Form */}
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }}>
-              <form onSubmit={handleSubmit} className="space-y-6 p-8 lg:p-10 bg-card border border-border">
+              <form onSubmit={handleSubmit} className="relative space-y-6 p-8 lg:p-10 bg-card border border-border">
                 {submitStatus === "success" && (
                   <Alert className="border-green-500/50 bg-green-500/10">
                     <CheckCircle className="h-4 w-4 text-green-500" />
-                    <AlertTitle className="text-green-500">Inquiry Submitted</AlertTitle>
-                    <AlertDescription className="text-green-400">{submitMessage}</AlertDescription>
+                    <AlertTitle className="text-green-800">Inquiry Submitted</AlertTitle>
+                    <AlertDescription className="text-green-900">{submitMessage}</AlertDescription>
                   </Alert>
                 )}
                 {submitStatus === "error" && (
@@ -173,23 +189,23 @@ const Contact = () => {
                 <p className="text-xs text-muted-foreground mb-6">All inquiries are confidential.</p>
 
                 <div>
-                  <label className="text-xs tracking-[0.1em] uppercase text-muted-foreground block mb-2">Full Name *</label>
-                  <input type="text" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm focus:outline-none focus:border-primary/50 transition-colors" />
+                  <label htmlFor="contact-name" className="text-xs tracking-[0.1em] uppercase text-muted-foreground block mb-2">Full Name *</label>
+                  <input id="contact-name" name="name" autoComplete="name" maxLength={120} type="text" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm" />
                 </div>
 
                 <div>
-                  <label className="text-xs tracking-[0.1em] uppercase text-muted-foreground block mb-2">Email *</label>
-                  <input type="email" required value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm focus:outline-none focus:border-primary/50 transition-colors" />
+                  <label htmlFor="contact-email" className="text-xs tracking-[0.1em] uppercase text-muted-foreground block mb-2">Email *</label>
+                  <input id="contact-email" name="email" autoComplete="email" maxLength={254} type="email" required value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm" />
                 </div>
 
                 <div>
-                  <label className="text-xs tracking-[0.1em] uppercase text-muted-foreground block mb-2">Phone</label>
-                  <input type="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm focus:outline-none focus:border-primary/50 transition-colors" />
+                  <label htmlFor="contact-phone" className="text-xs tracking-[0.1em] uppercase text-muted-foreground block mb-2">Phone</label>
+                  <input id="contact-phone" name="phone" autoComplete="tel" maxLength={40} type="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm" />
                 </div>
 
                 <div>
-                  <label className="text-xs tracking-[0.1em] uppercase text-muted-foreground block mb-2">I am a... *</label>
-                  <select required value={formData.type} onChange={(e) => setFormData({ ...formData, type: e.target.value })} className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm focus:outline-none focus:border-primary/50 transition-colors">
+                  <label htmlFor="contact-type" className="text-xs tracking-[0.1em] uppercase text-muted-foreground block mb-2">I am a... *</label>
+                  <select id="contact-type" name="type" required value={formData.type} onChange={(e) => setFormData({ ...formData, type: e.target.value })} className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm">
                     <option value="individual">Individual / Family</option>
                     <option value="attorney">Immigration Attorney</option>
                     <option value="advisor">Wealth Advisor / Family Office</option>
@@ -199,8 +215,8 @@ const Contact = () => {
                 </div>
 
                 <div>
-                  <label className="text-xs tracking-[0.1em] uppercase text-muted-foreground block mb-2">Primary Interest</label>
-                  <select value={formData.interest} onChange={(e) => setFormData({ ...formData, interest: e.target.value })} className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm focus:outline-none focus:border-primary/50 transition-colors">
+                  <label htmlFor="contact-interest" className="text-xs tracking-[0.1em] uppercase text-muted-foreground block mb-2">Primary Interest</label>
+                  <select id="contact-interest" name="interest" value={formData.interest} onChange={(e) => setFormData({ ...formData, interest: e.target.value })} className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm">
                     <option value="">Select an option</option>
                     <option value="cbi">Citizenship by Investment</option>
                     <option value="golden-visa">Golden Visa / Residency</option>
@@ -211,12 +227,17 @@ const Contact = () => {
                 </div>
 
                 <div>
-                  <label className="text-xs tracking-[0.1em] uppercase text-muted-foreground block mb-2">How can we help? *</label>
-                  <textarea required rows={4} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm focus:outline-none focus:border-primary/50 transition-colors resize-none" placeholder="Tell us about your objectives, timeline, and any specific jurisdictions of interest..." />
+                  <label htmlFor="contact-message" className="text-xs tracking-[0.1em] uppercase text-muted-foreground block mb-2">How can we help? *</label>
+                  <textarea id="contact-message" name="message" maxLength={5000} required rows={4} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm resize-none" placeholder="Tell us about your objectives, timeline, and any specific jurisdictions of interest..." />
+                </div>
+
+                <div aria-hidden="true" className="sr-only">
+                  <label htmlFor="contact-website">Leave this field empty</label>
+                  <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
                 </div>
 
                 <button type="submit" disabled={isSubmitting} className="w-full py-3.5 bg-primary text-primary-foreground text-xs tracking-[0.2em] uppercase font-medium hover:bg-primary/90 transition-colors disabled:opacity-50">
-                  {isSubmitting ? "Submitting..." : "Submit Inquiry"}
+                  <span key={String(isSubmitting)}>{isSubmitting ? "Submitting..." : "Submit Inquiry"}</span>
                 </button>
 
                 <p className="text-[10px] text-muted-foreground text-center leading-relaxed">
@@ -244,6 +265,7 @@ const Contact = () => {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

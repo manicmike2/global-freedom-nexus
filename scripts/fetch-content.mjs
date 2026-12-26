@@ -4,6 +4,7 @@
 import { createClient } from "@sanity/client";
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { guardDestinations, guardList, safeSlug } from "./content-guard.mjs";
 
 const client = createClient({
   projectId: "qzkrznia",
@@ -55,19 +56,30 @@ const PAGES_QUERY = /* groq */ `
   }
 `;
 
+const outDir = path.resolve("src/content");
+
+async function saved(file) {
+  try {
+    return JSON.parse(await fs.readFile(path.join(outDir, file), "utf-8"));
+  } catch {
+    return undefined;
+  }
+}
+
 async function main() {
-  const outDir = path.resolve("src/content");
   await fs.mkdir(outDir, { recursive: true });
 
   // Blog
   const posts = await client.fetch(POSTS_QUERY);
-  const articles = posts.map((p) => ({
-    slug: p.slug, title: p.title ?? "", category: p.category ?? "", date: formatDate(p.publishedAt),
+  const seen = new Set();
+  const fetched = posts.map((p) => ({
+    slug: safeSlug(p.slug), title: p.title ?? "", category: p.category ?? "", date: formatDate(p.publishedAt),
     readTime: p.readTime ?? "", excerpt: p.excerpt ?? "", featured: !!p.featured,
     cluster: p.cluster ?? "", content: p.content ?? "",
     publishedAt: p.publishedAt ?? "", updatedAt: p._updatedAt ?? "",
     ...(p.image ? { image: p.image, imageAlt: p.imageAlt ?? "" } : {}),
-  }));
+  })).filter((a) => a.slug && a.title && !seen.has(a.slug) && seen.add(a.slug));
+  const articles = guardList(fetched, await saved("articles.json"), "articles");
   await fs.writeFile(path.join(outDir, "articles.json"), JSON.stringify(articles, null, 2) + "\n");
   console.log(`[fetch-content] wrote ${articles.length} articles`);
 
@@ -100,7 +112,7 @@ async function main() {
       hubLabel: isCbi ? "All CBI programs" : "All Golden Visa programs",
     };
   }
-  await fs.writeFile(path.join(outDir, "destinations.json"), JSON.stringify(bySlug, null, 2) + "\n");
+  await fs.writeFile(path.join(outDir, "destinations.json"), JSON.stringify(guardDestinations(bySlug, await saved("destinations.json")), null, 2) + "\n");
   console.log(`[fetch-content] wrote ${Object.keys(bySlug).length} destinations`);
 
   // Pages -> map keyed by id with the "page-" prefix stripped (e.g. "home")
@@ -115,11 +127,13 @@ async function main() {
 
   // FAQ items (ordered)
   const faq = await client.fetch(/* groq */ `*[_type == "faqItem"] | order(order asc){ question, answer }`);
-  await fs.writeFile(path.join(outDir, "faqItems.json"), JSON.stringify(faq, null, 2) + "\n");
+  await fs.writeFile(path.join(outDir, "faqItems.json"), JSON.stringify(guardList(faq, await saved("faqItems.json"), "faq"), null, 2) + "\n");
   console.log(`[fetch-content] wrote ${faq.length} faq items`);
 }
 
-main().catch((err) => {
-  console.error("[fetch-content] failed:", err);
-  process.exit(1);
+main().catch(async (err) => {
+  // Sanity being unreachable must not block a deploy: build from the saved copy.
+  const complete = (await Promise.all(["articles.json", "destinations.json", "pages.json", "faqItems.json"].map(saved))).every(Boolean);
+  console.error(`[fetch-content] ${complete ? "failed, using the saved content" : "failed and no saved content exists"}:`, err);
+  if (!complete) process.exit(1);
 });

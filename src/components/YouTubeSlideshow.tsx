@@ -1,14 +1,15 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Play, X } from "lucide-react";
+import { Play } from "lucide-react";
 import {
   Carousel,
+  type CarouselApi,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import SectionHeading from "@/components/SectionHeading";
 
 const videos = [
@@ -23,6 +24,8 @@ const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
 const YouTubeSlideshow = () => {
   const [activeId, setActiveId] = useState<string | null>(null);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
+  const [api, setApi] = useState<CarouselApi>();
 
   return (
     <section className="py-24 lg:py-32 bg-card/30 border-y border-border">
@@ -34,13 +37,17 @@ const YouTubeSlideshow = () => {
         />
 
         <div className="max-w-6xl mx-auto px-4 sm:px-12">
-          <Carousel opts={{ align: "start", loop: true }}>
+          <Carousel setApi={setApi} aria-label="YouTube videos" opts={{ align: "start", loop: true }}>
             <CarouselContent>
               {videos.map((v, i) => (
                 <CarouselItem key={v.id} className="md:basis-1/2 lg:basis-1/3">
                   <motion.button
                     type="button"
-                    onClick={() => setActiveId(v.id)}
+                    onClick={(e) => {
+                      openerRef.current = e.currentTarget;
+                      setActiveId(v.id);
+                    }}
+                    onFocus={(e) => e.currentTarget.matches(":focus-visible") && api?.scrollTo(i)}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-60px" }}
@@ -64,22 +71,25 @@ const YouTubeSlideshow = () => {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground" />
-            <CarouselNext className="border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground" />
+            <CarouselPrevious className="left-2 z-10 h-11 w-11 sm:-left-12 sm:h-8 sm:w-8 border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground" />
+            <CarouselNext className="right-2 z-10 h-11 w-11 sm:-right-12 sm:h-8 sm:w-8 border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground" />
           </Carousel>
         </div>
       </div>
 
       <Dialog open={!!activeId} onOpenChange={(o) => !o && setActiveId(null)}>
-        <DialogContent className="max-w-4xl p-0 bg-charcoal-deep border-border overflow-hidden">
-          <button
-            type="button"
-            onClick={() => setActiveId(null)}
-            className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-charcoal-deep/80 text-ivory flex items-center justify-center hover:bg-primary transition-colors"
-            aria-label="Close video"
-          >
-            <X className="w-4 h-4" />
-          </button>
+        <DialogContent className="max-w-4xl p-0 bg-charcoal-deep border-border overflow-hidden [&>button]:z-10 [&>button]:p-2.5 [&>button]:right-3 [&>button]:top-3 [&>button]:rounded-full [&>button]:bg-charcoal-deep/80 [&>button]:text-ivory [&>button]:opacity-100" aria-describedby={undefined}
+          onCloseAutoFocus={(e) => {
+            e.preventDefault();
+            openerRef.current?.focus();
+          }}
+          // Start on the close button: inside YouTube's player, Escape never reaches this page.
+          onOpenAutoFocus={(e) => {
+            e.preventDefault();
+            (e.currentTarget as HTMLElement).querySelector<HTMLElement>(":scope > button")?.focus();
+          }}
+        >
+          <DialogTitle className="sr-only">YouTube video</DialogTitle>
           {activeId && (
             <div className="aspect-video w-full">
               <iframe

@@ -2,7 +2,10 @@ import { hydrateRoot, createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import App from "./App.tsx";
+import { installTranslationGuard } from "./lib/translation-guard.ts";
 import "./index.css";
+
+installTranslationGuard();
 
 const container = document.getElementById("root")!;
 

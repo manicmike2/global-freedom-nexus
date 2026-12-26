@@ -31,6 +31,7 @@ const BlogArticleLayout = ({ title, seoTitle, seoDescription, canonicalPath, dat
       }}
     />
     <Header />
+    <main id="main-content" tabIndex={-1} className="outline-none">
 
     <article className="pt-32 pb-24 lg:pt-40 lg:pb-32">
       <div className="container mx-auto px-6 lg:px-12 max-w-3xl">
@@ -56,6 +57,7 @@ const BlogArticleLayout = ({ title, seoTitle, seoDescription, canonicalPath, dat
       </div>
     </article>
 
+    </main>
     <Footer />
   </div>
 );

@@ -1,2 +1,3 @@
 # Current tasks
-No open tasks. Vanuatu page, Pacific listings, redirects, static route registration, sitemap, and AI references are complete. Targeted tests and desktop/mobile browser checks passed.
+- [ ] Contact form database limits (length, format, insert-only access): waits on the owner's answer about adding a file to `supabase/migrations`.
+- [ ] Newsletter Subscribe button on Insights does nothing: waits on the owner's choice (email signups, newsletter service, or remove).

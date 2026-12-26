@@ -20,7 +20,7 @@ const Unsubscribe = () => {
     }
     const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
     const anonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-    fetch(`${supabaseUrl}/functions/v1/handle-email-unsubscribe?token=${token}`, {
+    fetch(`${supabaseUrl}/functions/v1/handle-email-unsubscribe?token=${encodeURIComponent(token)}`, {
       headers: { apikey: anonKey },
     })
       .then((r) => r.json())
@@ -72,21 +72,23 @@ const Unsubscribe = () => {
     <div className="min-h-screen bg-background">
       <PageSEO title="Unsubscribe | GFC" description="Unsubscribe from Global Freedom Capital email communications." canonical="https://www.globalfreedomcapital.com/unsubscribe" noindex />
       <Header />
+      <main id="main-content" tabIndex={-1} className="outline-none">
       <section className="pt-32 pb-24 lg:pt-40 lg:pb-32">
         <div className="container mx-auto px-6 lg:px-12 max-w-lg text-center">
-          <h1 className="font-serif text-3xl text-foreground mb-4">{title}</h1>
-          <p className="text-muted-foreground text-sm mb-8">{description}</p>
+          <h1 className="font-serif text-3xl text-foreground mb-4"><span key={status}>{title}</span></h1>
+          <p className="text-muted-foreground text-sm mb-8" aria-live="polite"><span key={status}>{description}</span></p>
           {status === "valid" && (
             <button
               onClick={handleUnsubscribe}
               disabled={processing}
               className="px-8 py-3 bg-primary text-primary-foreground text-xs tracking-[0.2em] uppercase font-medium hover:bg-primary/90 transition-colors disabled:opacity-50"
             >
-              {processing ? "Processing…" : "Confirm Unsubscribe"}
+              <span key={String(processing)}>{processing ? "Processing…" : "Confirm Unsubscribe"}</span>
             </button>
           )}
         </div>
       </section>
+      </main>
       <Footer />
     </div>
   );

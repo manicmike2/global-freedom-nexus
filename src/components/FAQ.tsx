@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { toJsonLd } from "@/lib/json-ld";
 
 interface FAQItem {
   question: string;
@@ -14,6 +15,7 @@ interface FAQProps {
 }
 
 const FAQ = ({ items, heading = "Frequently Asked Questions", label = "FAQ" }: FAQProps) => {
+  const id = useId();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const jsonLd = {
@@ -52,25 +54,36 @@ const FAQ = ({ items, heading = "Frequently Asked Questions", label = "FAQ" }: F
               transition={{ delay: i * 0.05 }}
               className="border-b border-border"
             >
+              <h3 className="font-serif text-base lg:text-lg text-foreground">
               <button
+                type="button"
+                id={`${id}-q${i}`}
+                aria-expanded={openIndex === i}
+                aria-controls={`${id}-a${i}`}
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
                 className="w-full flex items-center justify-between py-6 text-left group"
               >
-                <h3 className="font-serif text-base lg:text-lg text-foreground pr-8 group-hover:text-primary transition-colors">
+                <span className="pr-8 group-hover:text-primary transition-colors">
                   {item.question}
-                </h3>
+                </span>
                 <ChevronDown
+                  aria-hidden
                   size={18}
                   className={`text-muted-foreground flex-shrink-0 transition-transform duration-300 ${
                     openIndex === i ? "rotate-180" : ""
                   }`}
                 />
               </button>
+              </h3>
               <motion.div
+                id={`${id}-a${i}`}
+                role="region"
+                aria-labelledby={`${id}-q${i}`}
                 initial={false}
                 animate={{
                   height: openIndex === i ? "auto" : 0,
                   opacity: openIndex === i ? 1 : 0,
+                  visibility: openIndex === i ? "visible" : "hidden",
                 }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 className="overflow-hidden"
@@ -85,7 +98,7 @@ const FAQ = ({ items, heading = "Frequently Asked Questions", label = "FAQ" }: F
 
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }}
         />
       </div>
     </section>

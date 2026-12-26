@@ -23,7 +23,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
           {/* Brand */}
           <motion.div custom={0} variants={footerFadeUp} className="lg:col-span-1">
-            <h3 className="font-serif text-xl text-primary-foreground mb-2">
+            <h3 translate="no" className="font-serif text-xl text-primary-foreground mb-2">
               Global Freedom Capital
             </h3>
             <p className="text-[10px] tracking-[0.3em] uppercase text-primary-foreground/60 mb-6">
@@ -33,10 +33,10 @@ const Footer = () => {
               A U.S.-based advisory firm guiding high-net-worth individuals and families through citizenship by investment, Golden Visa, and strategic residency solutions.
             </p>
             <div className="flex gap-4 mt-6">
-              <a href="https://www.instagram.com/globalfreedomcapital?igsh=azVjOTFoaWJvbWt6&utm_source=qr" target="_blank" rel="noopener noreferrer" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors duration-300">
+              <a href="https://www.instagram.com/globalfreedomcapital?igsh=azVjOTFoaWJvbWt6&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Global Freedom Capital on Instagram (opens in a new tab)" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors duration-300">
                 <Instagram size={20} />
               </a>
-              <a href="https://www.linkedin.com/company/global-freedom-capital/" target="_blank" rel="noopener noreferrer" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors duration-300">
+              <a href="https://www.linkedin.com/company/global-freedom-capital/" target="_blank" rel="noopener noreferrer" aria-label="Global Freedom Capital on LinkedIn (opens in a new tab)" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors duration-300">
                 <Linkedin size={20} />
               </a>
             </div>

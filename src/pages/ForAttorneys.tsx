@@ -49,6 +49,7 @@ const ForAttorneys = () => {
         canonical="https://www.globalfreedomcapital.com/for-attorneys"
       />
       <Header />
+      <main id="main-content" tabIndex={-1} className="outline-none">
 
       <section className="pt-32 pb-20 lg:pt-40 lg:pb-28">
         <div className="container mx-auto px-6 lg:px-12 max-w-3xl">
@@ -215,6 +216,7 @@ const ForAttorneys = () => {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

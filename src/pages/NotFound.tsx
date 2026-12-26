@@ -10,7 +10,7 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
+    <main id="main-content" tabIndex={-1} className="flex min-h-screen items-center justify-center bg-muted">
       <PageSEO
         title="Page Not Found | GFC"
         description="The page you're looking for doesn't exist. Return to Global Freedom Capital."
@@ -23,7 +23,7 @@ const NotFound = () => {
           Return to Home
         </a>
       </div>
-    </div>
+    </main>
   );
 };
 

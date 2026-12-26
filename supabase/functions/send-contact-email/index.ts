@@ -1,9 +1,17 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
+import { ContactSchema, MAX_BODY_BYTES, escapeHtml } from './validate.ts'
+
+const json = (body: unknown, status: number) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+  })
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders })
   }
+  if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405)
 
   const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY')
   if (!RESEND_API_KEY) {
@@ -15,14 +23,20 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const { name, email, phone, type, interest, message } = await req.json()
+    const raw = await req.text()
+    if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) return json({ error: 'Message is too long' }, 413)
 
-    if (!name || !email || !message) {
-      return new Response(
-        JSON.stringify({ error: 'Missing required fields: name, email, message' }),
-        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      )
+    let body: unknown
+    try {
+      body = JSON.parse(raw)
+    } catch {
+      return json({ error: 'Invalid request' }, 400)
     }
+
+    const parsed = ContactSchema.safeParse(body)
+    if (!parsed.success) return json({ error: parsed.error.flatten().fieldErrors }, 400)
+    const { name, email, phone, type, interest, message, website } = parsed.data
+    if (website) return json({ success: true }, 200)
 
     const typeLabels: Record<string, string> = {
       individual: 'Individual / Family',
@@ -73,7 +87,7 @@ Deno.serve(async (req) => {
             <td style="font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 1.5px; padding: 12px 0 2px;">Enquiry Type</td>
           </tr>
           <tr>
-            <td style="font-size: 14px; color: #0d0f1a; padding: 0 0 8px; line-height: 1.5;">${escapeHtml(typeLabels[type] || type || '—')}</td>
+            <td style="font-size: 14px; color: #0d0f1a; padding: 0 0 8px; line-height: 1.5;">${escapeHtml((type && typeLabels[type]) || type || '—')}</td>
           </tr>
           ${interest ? `
           <tr>
@@ -115,12 +129,12 @@ Deno.serve(async (req) => {
     if (!res.ok) {
       console.error('Resend API error:', data)
       return new Response(
-        JSON.stringify({ error: 'Failed to send email', details: data }),
-        { status: res.status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        JSON.stringify({ error: 'Failed to send email' }),
+        { status: 502, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       )
     }
 
-    console.log('Email sent successfully:', data)
+    console.log('Email sent successfully:', data.id)
     return new Response(
       JSON.stringify({ success: true, id: data.id }),
       { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
@@ -133,12 +147,3 @@ Deno.serve(async (req) => {
     )
   }
 })
-
-function escapeHtml(str: string): string {
-  return str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;')
-}

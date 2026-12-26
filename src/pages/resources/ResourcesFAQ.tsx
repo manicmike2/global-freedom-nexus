@@ -28,6 +28,7 @@ const ResourcesFAQ = () => (
       canonical="https://www.globalfreedomcapital.com/resources/faq"
     />
     <Header />
+    <main id="main-content" tabIndex={-1} className="outline-none">
 
     <section className="pt-32 pb-12 lg:pt-40 lg:pb-16">
       <div className="container mx-auto px-6 lg:px-12">
@@ -55,6 +56,7 @@ const ResourcesFAQ = () => (
       </div>
     </section>
 
+    </main>
     <Footer />
   </div>
 );

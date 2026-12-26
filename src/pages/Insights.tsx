@@ -19,6 +19,7 @@ const Insights = () => {
         canonical="https://www.globalfreedomcapital.com/insights"
       />
       <Header />
+      <main id="main-content" tabIndex={-1} className="outline-none">
 
       <section className="pt-32 pb-12 lg:pt-40 lg:pb-16">
         <div className="container mx-auto px-6 lg:px-12 max-w-3xl">
@@ -108,13 +109,14 @@ const Insights = () => {
           <h2 className="font-serif text-3xl text-foreground mb-6">Stay Informed</h2>
           <p className="text-muted-foreground mb-8">Receive our latest insights on global mobility, investment migration trends, and cross-border planning directly to your inbox.</p>
           <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-            <input type="email" placeholder="Your email address" className="flex-1 px-4 py-3 bg-card border border-border text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus:border-primary/50" />
+            <input type="email" aria-label="Your email address" autoComplete="email" placeholder="Your email address" className="flex-1 px-4 py-3 bg-card border border-border text-foreground text-sm placeholder:text-muted-foreground" />
             <button className="px-6 py-3 bg-primary text-primary-foreground text-xs tracking-[0.15em] uppercase hover:bg-primary/90 transition-colors">Subscribe</button>
           </div>
           <p className="text-[10px] text-muted-foreground mt-4">We respect your privacy. Unsubscribe at any time.</p>
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

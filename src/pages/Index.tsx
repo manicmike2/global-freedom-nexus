@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
 import CTAButton from "@/components/CTAButton";
+import ErrorBoundary from "@/components/ErrorBoundary";
 import GlobeScene from "@/components/GlobeScene";
 import ParticleField from "@/components/ParticleField";
 import ClientOnly from "@/components/ClientOnly";
@@ -175,6 +176,7 @@ const Index = () => {
       />
       <ScrollProgress />
       <Header />
+      <main id="main-content" tabIndex={-1} className="outline-none">
 
       {/* ═══════════════ HERO ═══════════════ */}
       <section ref={heroRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -184,10 +186,10 @@ const Index = () => {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
         </motion.div>
 
-        <ClientOnly><GlobeScene /></ClientOnly>
+        <ErrorBoundary fallback={null}><ClientOnly><GlobeScene /></ClientOnly></ErrorBoundary>
 
         <motion.div
-          className="relative z-10 container mx-auto px-6 lg:px-12 text-center"
+          className="relative z-10 container mx-auto px-6 lg:px-12 pt-28 pb-16 text-center"
           style={{ opacity: heroOpacity, y: heroTextY }}
         >
           <motion.div
@@ -204,7 +206,7 @@ const Index = () => {
               The Private Advisory for Global Freedom
             </motion.span>
 
-            <div className="overflow-hidden mb-2">
+            <div className="overflow-hidden pb-2">
               <motion.h1
                 initial={{ y: "100%" }}
                 animate={{ y: 0 }}
@@ -214,7 +216,7 @@ const Index = () => {
                 Citizenship by Investment.
               </motion.h1>
             </div>
-            <div className="overflow-hidden mb-10">
+            <div className="overflow-hidden pb-2 mb-8">
               <motion.span
                 initial={{ y: "100%" }}
                 animate={{ y: 0 }}
@@ -254,7 +256,7 @@ const Index = () => {
 
         {/* Scroll indicator */}
         <motion.div
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 [@media(max-height:820px)]:hidden"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2 }}
@@ -302,7 +304,7 @@ const Index = () => {
 
       {/* ═══════════════ WHAT WE DO ═══════════════ */}
       <section className="py-28 lg:py-36 relative">
-        <ClientOnly><ParticleField /></ClientOnly>
+        <ErrorBoundary fallback={null}><ClientOnly><ParticleField /></ClientOnly></ErrorBoundary>
         <div className="container mx-auto px-6 lg:px-12 relative z-10">
           <SectionHeading
             label="Advisory Services"
@@ -472,7 +474,7 @@ const Index = () => {
       {/* ═══════════════ HOW IT WORKS ═══════════════ */}
       <section className="py-28 lg:py-36 bg-muted/30 border-y border-border relative overflow-hidden">
         <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-background to-transparent pointer-events-none" />
-        <ClientOnly><ParticleField /></ClientOnly>
+        <ErrorBoundary fallback={null}><ClientOnly><ParticleField /></ClientOnly></ErrorBoundary>
         <div className="container mx-auto px-6 lg:px-12 relative z-10">
           <SectionHeading
             label="Process"
@@ -587,7 +589,7 @@ const Index = () => {
 
       {/* ═══════════════ FINAL CTA ═══════════════ */}
       <section className="py-28 lg:py-44 relative overflow-hidden">
-        <ClientOnly><ParticleField /></ClientOnly>
+        <ErrorBoundary fallback={null}><ClientOnly><ParticleField /></ClientOnly></ErrorBoundary>
         <div className="container mx-auto px-6 lg:px-12 text-center relative z-10">
           <SectionReveal>
             <motion.span
@@ -626,6 +628,7 @@ const Index = () => {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

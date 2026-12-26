@@ -75,6 +75,7 @@ const DestinationPageTemplate = ({ data }: { data: DestinationPageData }) => {
         }}
       />
       <Header />
+      <main id="main-content" tabIndex={-1} className="outline-none">
 
       {/* Hero */}
       <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28">
@@ -237,6 +238,7 @@ const DestinationPageTemplate = ({ data }: { data: DestinationPageData }) => {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );
