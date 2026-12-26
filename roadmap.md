@@ -1,3 +1,3 @@
 # Current tasks
-- [ ] Contact form database limits (length, format, insert-only access): waits on the owner's answer about adding a file to `supabase/migrations`.
-- [ ] Newsletter Subscribe button on Insights does nothing: waits on the owner's choice (email signups, newsletter service, or remove).
+- [ ] Contact form database limits (length, format, insert-only access): owner approved adding the migration.
+- [ ] Newsletter Subscribe button on Insights: email each signup to contact@globalfreedomcapital.com.
