@@ -6,6 +6,7 @@ import CTAButton from "@/components/CTAButton";
 import PageSEO from "@/components/PageSEO";
 import InternalLink from "@/components/InternalLink";
 import ArticleCover from "@/components/ArticleCover";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import { topicClusters, articles } from "@/lib/articles";
 
 const featuredArticles = articles.filter((a) => a.featured);
@@ -108,10 +109,7 @@ const Insights = () => {
         <div className="container mx-auto px-6 max-w-2xl">
           <h2 className="font-serif text-3xl text-foreground mb-6">Stay Informed</h2>
           <p className="text-muted-foreground mb-8">Receive our latest insights on global mobility, investment migration trends, and cross-border planning directly to your inbox.</p>
-          <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-            <input type="email" aria-label="Your email address" autoComplete="email" placeholder="Your email address" className="flex-1 px-4 py-3 bg-card border border-border text-foreground text-sm placeholder:text-muted-foreground" />
-            <button className="px-6 py-3 bg-primary text-primary-foreground text-xs tracking-[0.15em] uppercase hover:bg-primary/90 transition-colors">Subscribe</button>
-          </div>
+          <NewsletterSignup />
           <p className="text-[10px] text-muted-foreground mt-4">We respect your privacy. Unsubscribe at any time.</p>
         </div>
       </section>

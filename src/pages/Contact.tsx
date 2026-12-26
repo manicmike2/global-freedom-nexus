@@ -195,7 +195,7 @@ const Contact = () => {
 
                 <div>
                   <label htmlFor="contact-email" className="text-xs tracking-[0.1em] uppercase text-muted-foreground block mb-2">Email *</label>
-                  <input id="contact-email" name="email" autoComplete="email" maxLength={254} type="email" required value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm" />
+                  <input id="contact-email" name="email" autoComplete="email" maxLength={254} type="email" required pattern="[^\s@]+@[^\s@]+\.[^\s@]+" title="Enter a full email address, such as name@example.com" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm" />
                 </div>
 
                 <div>
