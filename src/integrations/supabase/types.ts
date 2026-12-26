@@ -27,6 +27,7 @@ export type Database = {
           primary_interest: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
