@@ -6,3 +6,4 @@
 - Text from Sanity is rendered through `ArticleBody` and structured data through `toJsonLd`, never as raw HTML, so Studio access cannot run code in visitors' browsers.
 - `scripts/content-guard.mjs` keeps the committed content snapshot when Sanity is unreachable or loses entries, so a content accident cannot take pages down.
 - Pages put their content in `<main id="main-content" tabIndex={-1}>` between Header and Footer; the skip link and page-change focus depend on it.
+- Visitor contact, newsletter and unsubscribe requests use native mailto links, not Supabase; preserve historical enquiry records when retiring the integration.

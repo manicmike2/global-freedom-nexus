@@ -108,9 +108,9 @@ const Insights = () => {
       <section className="py-24 lg:py-32 bg-card/30 border-t border-border text-center">
         <div className="container mx-auto px-6 max-w-2xl">
           <h2 className="font-serif text-3xl text-foreground mb-6">Stay Informed</h2>
-          <p className="text-muted-foreground mb-8">Receive our latest insights on global mobility, investment migration trends, and cross-border planning directly to your inbox.</p>
+          <p className="text-muted-foreground mb-8">Email us to request updates on global mobility, investment migration trends, and cross-border planning.</p>
           <NewsletterSignup />
-          <p className="text-[10px] text-muted-foreground mt-4">We respect your privacy. Unsubscribe at any time.</p>
+          <p className="text-[10px] text-muted-foreground mt-4">Send your signup or unsubscribe request from your preferred email service.</p>
         </div>
       </section>
 

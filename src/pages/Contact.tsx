@@ -1,14 +1,10 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageSEO from "@/components/PageSEO";
 import { getPage } from "@/lib/page-content";
 import InternalLink from "@/components/InternalLink";
-import { MessageCircle, Phone, Mail, MapPin, CheckCircle, AlertCircle } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
-import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
+import { MessageCircle, Phone, Mail, MapPin, CheckCircle } from "lucide-react";
 
 const expectations = [
   "A confidential, obligation-free conversation with a senior advisor",
@@ -19,79 +15,6 @@ const expectations = [
 ];
 
 const Contact = () => {
-  const { toast } = useToast();
-  const [formData, setFormData] = useState({
-    name: "", email: "", phone: "", type: "individual", interest: "", budget: "", message: "",
-  });
-  // Invisible to people; automated spam tools tend to fill every field.
-  const [website, setWebsite] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
-  const [submitMessage, setSubmitMessage] = useState("");
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitStatus("idle");
-    setSubmitMessage("");
-    
-    const name = formData.name.trim();
-    const email = formData.email.trim();
-    const phone = formData.phone.trim();
-    const message = formData.message.trim();
-    if (!name || !message) {
-      setSubmitStatus("error");
-      setSubmitMessage("Please enter your name and a message.");
-      setIsSubmitting(false);
-      return;
-    }
-
-    const { error } = website
-      ? { error: null }
-      : await supabase.from("contact_us_submissions").insert({
-          full_name: name,
-          email,
-          phone: phone || null,
-          i_am: formData.type,
-          primary_interest: formData.interest || null,
-          help_message: message,
-        });
-
-    if (error) {
-      console.error("Supabase insert error:", error);
-      setSubmitStatus("error");
-      setSubmitMessage("Something went wrong. Please try again or contact us directly.");
-      toast({
-        title: "Something went wrong",
-        description: "Please try again or contact us directly.",
-        variant: "destructive",
-      });
-    } else {
-      setSubmitStatus("success");
-      setSubmitMessage("Thank you for your inquiry. A member of our advisory team will be in touch within 24 hours.");
-      toast({
-        title: "Thank you for your inquiry",
-        description: "A member of our advisory team will be in touch within 24 hours.",
-      });
-
-      // Send notification email via Resend
-      supabase.functions.invoke("send-contact-email", {
-        body: {
-          name,
-          email,
-          phone: phone || undefined,
-          type: formData.type,
-          interest: formData.interest || undefined,
-          message,
-          website,
-        },
-      }).catch((err) => console.error("Email notification error:", err));
-
-      setFormData({ name: "", email: "", phone: "", type: "individual", interest: "", budget: "", message: "" });
-    }
-    setIsSubmitting(false);
-  };
-
   return (
     <div className="min-h-screen bg-background">
       <PageSEO
@@ -130,7 +53,6 @@ const Contact = () => {
 
               <div className="space-y-6">
                 {[
-                  { icon: Mail, label: "Email", value: "contact@globalfreedomcapital.com" },
                   { icon: Phone, label: "Phone", value: "+1 (445) 600 3206" },
                   { icon: MapPin, label: "Location", value: "New York, United States" },
                 ].map((item, i) => (
@@ -168,82 +90,20 @@ const Contact = () => {
               </div>
             </motion.div>
 
-            {/* Form */}
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }}>
-              <form onSubmit={handleSubmit} className="relative space-y-6 p-8 lg:p-10 bg-card border border-border">
-                {submitStatus === "success" && (
-                  <Alert className="border-green-500/50 bg-green-500/10">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
-                    <AlertTitle className="text-green-800">Inquiry Submitted</AlertTitle>
-                    <AlertDescription className="text-green-900">{submitMessage}</AlertDescription>
-                  </Alert>
-                )}
-                {submitStatus === "error" && (
-                  <Alert variant="destructive">
-                    <AlertCircle className="h-4 w-4" />
-                    <AlertTitle>Submission Failed</AlertTitle>
-                    <AlertDescription>{submitMessage}</AlertDescription>
-                  </Alert>
-                )}
-                <h2 className="font-serif text-2xl text-foreground mb-2">Request a Consultation</h2>
-                <p className="text-xs text-muted-foreground mb-6">All inquiries are confidential.</p>
-
-                <div>
-                  <label htmlFor="contact-name" className="text-xs tracking-[0.1em] uppercase text-muted-foreground block mb-2">Full Name *</label>
-                  <input id="contact-name" name="name" autoComplete="name" maxLength={120} type="text" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm" />
-                </div>
-
-                <div>
-                  <label htmlFor="contact-email" className="text-xs tracking-[0.1em] uppercase text-muted-foreground block mb-2">Email *</label>
-                  <input id="contact-email" name="email" autoComplete="email" maxLength={254} type="email" required pattern="[^\s@]+@[^\s@]+\.[^\s@]+" title="Enter a full email address, such as name@example.com" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm" />
-                </div>
-
-                <div>
-                  <label htmlFor="contact-phone" className="text-xs tracking-[0.1em] uppercase text-muted-foreground block mb-2">Phone</label>
-                  <input id="contact-phone" name="phone" autoComplete="tel" maxLength={40} type="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm" />
-                </div>
-
-                <div>
-                  <label htmlFor="contact-type" className="text-xs tracking-[0.1em] uppercase text-muted-foreground block mb-2">I am a... *</label>
-                  <select id="contact-type" name="type" required value={formData.type} onChange={(e) => setFormData({ ...formData, type: e.target.value })} className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm">
-                    <option value="individual">Individual / Family</option>
-                    <option value="attorney">Immigration Attorney</option>
-                    <option value="advisor">Wealth Advisor / Family Office</option>
-                    <option value="developer">Developer / Program Stakeholder</option>
-                    <option value="other">Other</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label htmlFor="contact-interest" className="text-xs tracking-[0.1em] uppercase text-muted-foreground block mb-2">Primary Interest</label>
-                  <select id="contact-interest" name="interest" value={formData.interest} onChange={(e) => setFormData({ ...formData, interest: e.target.value })} className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm">
-                    <option value="">Select an option</option>
-                    <option value="cbi">Citizenship by Investment</option>
-                    <option value="golden-visa">Golden Visa / Residency</option>
-                    <option value="both">Both / Not Sure</option>
-                    <option value="attorney-partnership">Attorney Partnership</option>
-                    <option value="market-entry">U.S. Market Entry (for CBI firms)</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label htmlFor="contact-message" className="text-xs tracking-[0.1em] uppercase text-muted-foreground block mb-2">How can we help? *</label>
-                  <textarea id="contact-message" name="message" maxLength={5000} required rows={4} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm resize-none" placeholder="Tell us about your objectives, timeline, and any specific jurisdictions of interest..." />
-                </div>
-
-                <div aria-hidden="true" className="sr-only">
-                  <label htmlFor="contact-website">Leave this field empty</label>
-                  <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
-                </div>
-
-                <button type="submit" disabled={isSubmitting} className="w-full py-3.5 bg-primary text-primary-foreground text-xs tracking-[0.2em] uppercase font-medium hover:bg-primary/90 transition-colors disabled:opacity-50">
-                  <span key={String(isSubmitting)}>{isSubmitting ? "Submitting..." : "Submit Inquiry"}</span>
-                </button>
-
-                <p className="text-[10px] text-muted-foreground text-center leading-relaxed">
-                  Your information is kept strictly confidential and will never be shared with third parties.
+              <div className="p-6 sm:p-8 lg:p-10 bg-card border border-border">
+                <Mail className="w-8 h-8 text-primary mb-6" strokeWidth={1.5} aria-hidden="true" />
+                <h2 className="font-serif text-2xl text-foreground mb-4">Email Us Directly</h2>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+                  To arrange a private consultation, email our advisory team with your objectives and any questions.
                 </p>
-              </form>
+                <a href="mailto:contact@globalfreedomcapital.com" className="inline-block max-w-full text-base sm:text-lg text-primary underline underline-offset-4 break-words">
+                  contact@globalfreedomcapital.com
+                </a>
+                <p className="text-xs text-muted-foreground leading-relaxed mt-6">
+                  This link opens your email app. You can also copy the address into your preferred email service.
+                </p>
+              </div>
             </motion.div>
           </div>
         </div>
